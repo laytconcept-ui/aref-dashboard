@@ -558,3 +558,10 @@ elif menu == "✏️ تحرير وإدارة المعطيات" and st.session_st
         if st.button("💾 حفظ كافة التعديلات في الملف", type="primary"):
             try:
                 edited_clean = clean_dataframe(edited_data)
+                edited_clean.to_excel(FILE_PATH, index=False)
+                st.cache_data.clear()
+                st.success("✅ تم تحديث البيانات بنجاح.")
+                time.sleep(1)
+                st.rerun()
+            except Exception as e:
+                st.error(f"خطأ في الحفظ: {e}")
