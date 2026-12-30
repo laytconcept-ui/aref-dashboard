@@ -557,4 +557,4 @@ elif menu == "✏️ تحرير وإدارة المعطيات" and st.session_st
         )
         if st.button("💾 حفظ كافة التعديلات في الملف", type="primary"):
             try:
-                edited_clean = clean_dataframe(
+                edited_clean = clean_dataframe(edited_data)
